@@ -1,0 +1,24 @@
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div *ngIf="notification$ | async as notif" 
+       class="toast show" role="alert" aria-live="assertive" aria-atomic="true"
+       [ngClass]="{
+           'bg-success text-white': notif.type === 'success',
+           'bg-danger text-white': notif.type === 'error'
+       }">
+    <div class="toast-header" 
+         [ngClass]="{
+             'bg-success text-white': notif.type === 'success',
+             'bg-danger text-white': notif.type === 'error'
+         }">
+      <i class="bi me-2" [ngClass]="{
+          'bi-check-circle-fill': notif.type === 'success',
+          'bi-exclamation-triangle-fill': notif.type === 'error'
+      }"></i>
+      <strong class="me-auto">Notification</strong>
+      <button type="button" class="btn-close btn-close-white" (click)="closeNotification()" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+      {{ notif.message }}
+    </div>
+  </div>
+</div>

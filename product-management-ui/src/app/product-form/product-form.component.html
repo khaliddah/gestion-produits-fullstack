@@ -1,0 +1,92 @@
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()" novalidate>
+  
+  <div class="mb-3">
+    <label for="nom" class="form-label">Nom du produit*</label>
+    <div class="input-group">
+      <span class="input-group-text"><i class="bi bi-box-seam"></i></span>
+      <input type="text" class="form-control" id="nom" formControlName="nom" 
+             [ngClass]="{ 'is-invalid': productForm.get('nom')?.invalid && productForm.get('nom')?.touched }">
+    </div>
+    <div *ngIf="productForm.get('nom')?.invalid && productForm.get('nom')?.touched" class="invalid-feedback d-block">
+      Le nom du produit est obligatoire.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="prix" class="form-label">Prix*</label>
+    <div class="input-group">
+      <span class="input-group-text">€</span>
+      <input type="number" class="form-control" id="prix" formControlName="prix"
+             [ngClass]="{ 'is-invalid': productForm.get('prix')?.invalid && productForm.get('prix')?.touched }">
+    </div>
+    <div *ngIf="productForm.get('prix')?.errors?.['required'] && productForm.get('prix')?.touched" class="invalid-feedback d-block">
+      Le prix est obligatoire.
+    </div>
+    <div *ngIf="productForm.get('prix')?.errors?.['min'] && productForm.get('prix')?.touched" class="invalid-feedback d-block">
+      Le prix doit être supérieur à 0.
+    </div>
+  </div>
+  
+  <div class="mb-3">
+    <label for="categorie" class="form-label">Catégorie*</label>
+    <div class="input-group">
+      <span class="input-group-text"><i class="bi bi-bookmark"></i></span>
+      <select class="form-select" id="categorie" formControlName="categorie"
+              [ngClass]="{ 'is-invalid': productForm.get('categorie')?.invalid && productForm.get('categorie')?.touched }">
+        <option [ngValue]="null" disabled>Sélectionner une catégorie...</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+    <div *ngIf="productForm.get('categorie')?.invalid && productForm.get('categorie')?.touched" class="invalid-feedback d-block">
+      La catégorie est obligatoire.
+    </div>
+  </div>
+  
+  <div class="dynamic-fields-container">
+    <div class="mb-3" *ngIf="productForm.get('categorie')?.value === CategorieEnum.INFORMATIQUE">
+      <label for="reference" class="form-label">Référence*</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-hash"></i></span>
+        <input type="text" class="form-control" id="reference" formControlName="reference"
+               [ngClass]="{ 'is-invalid': productForm.get('reference')?.invalid && productForm.get('reference')?.touched }">
+      </div>
+      <div *ngIf="productForm.get('reference')?.invalid && productForm.get('reference')?.touched" class="invalid-feedback d-block">
+        La référence est obligatoire pour cette catégorie.
+      </div>
+    </div>
+    <div class="mb-3" *ngIf="productForm.get('categorie')?.value === CategorieEnum.VEHICULE">
+      <label for="matricule" class="form-label">Matricule*</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+        <input type="text" class="form-control" id="matricule" formControlName="matricule"
+              [ngClass]="{ 'is-invalid': productForm.get('matricule')?.invalid && productForm.get('matricule')?.touched }">
+      </div>
+      <div *ngIf="productForm.get('matricule')?.invalid && productForm.get('matricule')?.touched" class="invalid-feedback d-block">
+        Le matricule est obligatoire pour cette catégorie.
+      </div>
+    </div>
+    <div class="mb-3" *ngIf="productForm.get('categorie')?.value === CategorieEnum.ALIMENTAIRE">
+      <label for="dateExpiration" class="form-label">Date d'expiration*</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-calendar-x"></i></span>
+        <input type="date" class="form-control" id="dateExpiration" formControlName="dateExpiration"
+               [ngClass]="{ 'is-invalid': productForm.get('dateExpiration')?.invalid && productForm.get('dateExpiration')?.touched }">
+      </div>
+      <div *ngIf="productForm.get('dateExpiration')?.invalid && productForm.get('dateExpiration')?.touched" class="invalid-feedback d-block">
+        La date d'expiration est obligatoire pour cette catégorie.
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <app-file-uploader (fileChanged)="onFileChanged($event)"></app-file-uploader>
+  </div>
+  
+  <div class="d-flex justify-content-end gap-2 mt-4 border-top pt-3">
+    <button type="button" class="btn btn-secondary" (click)="formClosed.emit()">Annuler</button>
+    <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">
+      <i class="bi me-2" [ngClass]="isEditMode ? 'bi-check-circle' : 'bi-plus-circle'"></i>
+      {{ isEditMode ? 'Mettre à jour' : 'Enregistrer' }}
+    </button>
+  </div>
+</form>

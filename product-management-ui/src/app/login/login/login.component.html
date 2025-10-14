@@ -1,0 +1,24 @@
+<div class="login-container">
+  <div class="login-card fade-in-up">
+    <div class="login-header">
+      <i class="bi bi-box-seam-fill"></i>
+      <h3>Gestion de Produits</h3>
+      <p>Veuillez vous connecter pour continuer</p>
+    </div>
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <div class="form-floating mb-3">
+        <input type="text" class="form-control" id="username" placeholder="admin" formControlName="username">
+        <label for="username">Nom d'utilisateur</label>
+      </div>
+      <div class="form-floating mb-4">
+        <input type="password" class="form-control" id="password" placeholder="Password" formControlName="password">
+        <label for="password">Mot de passe</label>
+      </div>
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary btn-lg" [disabled]="loginForm.invalid">
+          Se connecter
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<div class="mb-3">
+  <label for="fileUpload" class="form-label">Fichier associé (image ou doc)</label>
+  <input class="form-control" type="file" id="fileUpload" #fileInput (change)="onFileSelected($event)">
+  
+  <div *ngIf="fileName" class="mt-3 p-2 border rounded bg-light">
+    <p class="mb-1 d-flex align-items-center">
+      <i class="bi bi-file-earmark-check me-2"></i>
+      Fichier actuel : <strong class="ms-1">{{ fileName }}</strong>
+    </p>
+    
+    <img *ngIf="previewUrl" [src]="previewUrl" alt="Aperçu" class="img-thumbnail mt-2" style="max-height: 150px;">
+  </div>
+</div>
